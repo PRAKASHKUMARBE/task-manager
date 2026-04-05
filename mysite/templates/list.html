@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Dashboard</h3>
+
+<div class="row mb-3">
+    <div class="col">Todo: {{ stats.todo }}</div>
+    <div class="col">In Progress: {{ stats.in_progress }}</div>
+    <div class="col">Done: {{ stats.done }}</div>
+</div>
+
+<a href="/create/" class="btn btn-primary mb-3">Add Task</a>
+
+<table class="table">
+<tr>
+<th>Title</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Actions</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+<td>{{ task.title }}</td>
+<td>{{ task.status }}</td>
+<td>{{ task.priority }}</td>
+<td>
+<a href="/{{ task.id }}/edit/" class="btn btn-warning btn-sm">Edit</a>
+<a href="/{{ task.id }}/delete/" class="btn btn-danger btn-sm">Delete</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
